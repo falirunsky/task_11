@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <!-- Отключаем StartupUri — точка входа настраивается вручную через App.xaml.cs -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Microsoft.Extensions.DependencyInjection — IoC-контейнер для регистрации сервисов и ViewModel -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,77 @@
+<UserControl x:Class="task_11.Views.ContactsListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Padding="12">
+
+    <!--
+        [MVVM — View экрана "Список контактов"]
+        UserControl (не Window) — вставляется в ContentControl главного окна.
+        DataContext = ContactsListViewModel, устанавливается автоматически через DataTemplate.
+        View не знает о NavigationService и других ViewModel — только о своём DataContext.
+    -->
+
+    <StackPanel>
+
+        <TextBlock Text="Телефонная книга" FontSize="18" FontWeight="Bold"
+                   Margin="0,0,0,12"/>
+
+        <!-- Форма добавления нового контакта -->
+        <GroupBox Header="Новый контакт" Padding="8" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="90"/>
+                </Grid.ColumnDefinitions>
+
+                <Label Content="Имя:" VerticalAlignment="Center" Grid.Column="0"/>
+                <!-- Двусторонняя привязка к свойству NewName ViewModel -->
+                <TextBox Grid.Column="1" Margin="4,0"
+                         Text="{Binding NewName, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <Label Content="Телефон:" VerticalAlignment="Center" Grid.Column="2"/>
+                <!-- Двусторонняя привязка к свойству NewPhone ViewModel -->
+                <TextBox Grid.Column="3" Margin="4,0"
+                         Text="{Binding NewPhone, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <!-- Привязка к AddCommand (без параметра) -->
+                <Button Grid.Column="4" Content="Добавить" Margin="4,0,0,0"
+                        Command="{Binding AddCommand}"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Список контактов -->
+        <DataGrid ItemsSource="{Binding Contacts}"
+                  SelectedItem="{Binding SelectedContact}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  Height="260">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Имя"     Binding="{Binding Name}"  Width="*"/>
+                <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="*"/>
+
+                <!-- Колонка с кнопкой удаления — передаёт строку (Contact) как параметр команды -->
+                <DataGridTemplateColumn Header="Действие" Width="90">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <!--
+                                CommandParameter="{Binding}" — передаёт текущий Contact в DeleteCommand.
+                                DataContext кнопки — строка DataGrid (объект Contact).
+                                Команда DeleteCommand находится в родительском DataContext (ViewModel),
+                                поэтому используем RelativeSource для поиска DataGrid.
+                            -->
+                            <Button Content="Удалить"
+                                    CommandParameter="{Binding}"
+                                    Command="{Binding DataContext.DeleteCommand,
+                                        RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+    </StackPanel>
+</UserControl>
